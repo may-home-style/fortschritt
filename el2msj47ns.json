@@ -18,18 +18,6 @@
       "status": "erledigt"
     },
     {
-      "name": "Material- & Farbkonzept",
-      "status": "inArbeit"
-    },
-    {
-      "name": "Möbelcollagen",
-      "status": "inArbeit"
-    },
-    {
-      "name": "3D Renderings",
-      "status": "offen"
-    },
-    {
       "name": "Möbelstellplan",
       "status": "erledigt"
     },
@@ -39,8 +27,20 @@
       "pause": true
     },
     {
+      "name": "Möbelcollagen",
+      "status": "inArbeit"
+    },
+    {
+      "name": "Material- & Farbkonzept",
+      "status": "inArbeit"
+    },
+    {
       "name": "Einkaufsliste",
       "status": "inArbeit"
+    },
+    {
+      "name": "3D Renderings",
+      "status": "offen"
     },
     {
       "name": "Umsetzung",

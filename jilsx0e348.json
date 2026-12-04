@@ -22,20 +22,20 @@
       "status": "inArbeit"
     },
     {
-      "name": "3D Renderings",
-      "status": "offen"
-    },
-    {
-      "name": "PDF-Präsentation",
-      "status": "offen"
-    },
-    {
       "name": "Möbelstellplan",
       "status": "inArbeit"
     },
     {
       "name": "Einkaufsliste",
       "status": "inArbeit"
+    },
+    {
+      "name": "3D Renderings",
+      "status": "offen"
+    },
+    {
+      "name": "PDF-Präsentation",
+      "status": "offen"
     },
     {
       "name": "Umsetzung",
