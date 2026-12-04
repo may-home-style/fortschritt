@@ -36,6 +36,7 @@
   .kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
   .schrittzahl { font-size: 15px; color: var(--text-leise); margin: 0 0 2px; }
   .aktuell { font-size: 24px; font-weight: 600; line-height: 1.25; margin: 0; }
+  .aktuell.mehrere { font-size: 20px; }
   .zaehler { font-size: 15px; color: var(--text-leise); margin: 0; white-space: nowrap; }
 
   .balken { display: flex; gap: 14px; }
@@ -138,19 +139,42 @@
     var gesamt = schritte.length;
     if (!gesamt) { fehler(); return; }
 
-    var erledigt = schritte.filter(function (s) { return s.erledigt; }).length;
-    var jetztIndex = -1;
-    for (var i = 0; i < gesamt; i++) { if (!schritte[i].erledigt) { jetztIndex = i; break; } }
-    var fertig = jetztIndex === -1;
-    var danach = !fertig ? schritte.slice(jetztIndex + 1).filter(function (s) { return !s.erledigt; })[0] : null;
+    // Status je Schritt: erledigt, inArbeit, naechstes, offen
+    // Ältere Dateien mit nur "erledigt": true/false funktionieren weiter.
+    var GUELTIG = { erledigt: 1, inArbeit: 1, naechstes: 1, offen: 1 };
+    schritte.forEach(function (s) {
+      s._st = GUELTIG[s.status] ? s.status : (s.erledigt ? "erledigt" : "offen");
+    });
+    if (!schritte.some(function (s) { return s._st === "inArbeit"; })) {
+      var erster = schritte.filter(function (s) { return s._st !== "erledigt"; })[0];
+      if (erster) erster._st = "inArbeit";
+    }
+    var WORT = { erledigt: "erledigt", inArbeit: "in Arbeit", naechstes: "als Nächstes", offen: "noch offen" };
+
+    var erledigt = schritte.filter(function (s) { return s._st === "erledigt"; }).length;
+    // Pausen (Feld "pause": true) stehen oben immer zuerst
+    var aktive = schritte.filter(function (s) { return s._st === "inArbeit" && s.pause; })
+      .concat(schritte.filter(function (s) { return s._st === "inArbeit" && !s.pause; }));
+    var fertig = erledigt === gesamt;
+    var danach = schritte.filter(function (s) { return s._st === "naechstes"; })[0] ||
+                 schritte.filter(function (s) { return s._st === "offen"; })[0] || null;
+
+    function aufzaehlung(namen) {
+      if (namen.length < 2) return namen.join("");
+      return namen.slice(0, -1).join(", ") + " und " + namen[namen.length - 1];
+    }
 
     ziel.innerHTML = "";
 
     // Kopf
     var kopf = el("div", "kopf");
     var links = el("div");
-    links.appendChild(el("p", "schrittzahl", fertig ? "Alle Schritte erledigt" : "Gerade dran, Schritt " + (jetztIndex + 1) + " von " + gesamt));
-    links.appendChild(el("h1", "aktuell", fertig ? "Geschafft, dein Projekt ist abgeschlossen" : schritte[jetztIndex].name));
+    var label = fertig ? "Alle Schritte erledigt"
+      : aktive.length === 1 ? "Gerade in Arbeit, Schritt " + (schritte.indexOf(aktive[0]) + 1) + " von " + gesamt
+      : "Gerade in Arbeit";
+    links.appendChild(el("p", "schrittzahl", label));
+    links.appendChild(el("h1", "aktuell" + (aktive.length > 1 ? " mehrere" : ""),
+      fertig ? "Geschafft, dein Projekt ist abgeschlossen" : aufzaehlung(aktive.map(function (s) { return s.name; }))));
     kopf.appendChild(links);
     kopf.appendChild(el("p", "zaehler", erledigt + " von " + gesamt + " erledigt"));
     ziel.appendChild(kopf);
@@ -176,7 +200,7 @@
     var standardInfo = function () {
       info.innerHTML = "";
       if (danach) { info.appendChild(document.createTextNode("Danach: ")); info.appendChild(el("strong", null, danach.name)); }
-      else if (!fertig) { info.textContent = "Das ist der letzte Schritt."; }
+      else if (!fertig) { info.textContent = aktive.length > 1 ? "Das sind die letzten Schritte." : "Das ist der letzte Schritt."; }
       else { info.textContent = "Danke für die schöne Zusammenarbeit."; }
     };
 
@@ -187,11 +211,11 @@
       var reihe = el("div", "segmente");
       p.schritte.forEach(function (eintrag) {
         var s = eintrag.s, idx = eintrag.idx;
-        var status = s.erledigt ? "erledigt" : (idx === jetztIndex ? "gerade dran" : "noch offen");
-        var seg = el("button", "segment" + (s.erledigt ? " erledigt" : idx === jetztIndex ? " jetzt" : ""));
+        var status = WORT[s._st];
+        var seg = el("button", "segment" + (s._st === "erledigt" ? " erledigt" : s._st === "inArbeit" ? " jetzt" : ""));
         seg.type = "button";
         seg.setAttribute("aria-label", "Schritt " + (idx + 1) + ": " + s.name + ", " + status);
-        if (s.erledigt || idx === jetztIndex) { seg.style.setProperty("--verzoegerung", (zaehlerAnim++ * 0.07) + "s"); }
+        if (s._st === "erledigt" || s._st === "inArbeit") { seg.style.setProperty("--verzoegerung", (zaehlerAnim++ * 0.07) + "s"); }
         var zeige = function () {
           info.innerHTML = "";
           info.appendChild(document.createTextNode("Schritt " + (idx + 1) + ": "));

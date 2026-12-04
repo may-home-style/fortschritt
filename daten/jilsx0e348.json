@@ -1,0 +1,45 @@
+{
+  "stand": "2026-12-04",
+  "schritte": [
+    {
+      "name": "Onboarding",
+      "status": "erledigt"
+    },
+    {
+      "name": "Kick-off Session",
+      "status": "erledigt"
+    },
+    {
+      "name": "Vision / Moodboard",
+      "status": "erledigt"
+    },
+    {
+      "name": "Raumplanung",
+      "status": "inArbeit"
+    },
+    {
+      "name": "Material- & Farbkonzept",
+      "status": "inArbeit"
+    },
+    {
+      "name": "3D Renderings",
+      "status": "offen"
+    },
+    {
+      "name": "PDF-Präsentation",
+      "status": "offen"
+    },
+    {
+      "name": "Möbelstellplan",
+      "status": "erledigt"
+    },
+    {
+      "name": "Einkaufsliste",
+      "status": "inArbeit"
+    },
+    {
+      "name": "Umsetzung",
+      "status": "offen"
+    }
+  ]
+}

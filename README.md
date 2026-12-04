@@ -20,13 +20,26 @@ Das Repo ist öffentlich. Deshalb gilt:
 
 ```json
 {
-  "stand": "2026-11-27",
+  "stand": "2026-12-04",
   "schritte": [
-    { "name": "Kick-off Session", "erledigt": true },
-    { "name": "Moodboard", "erledigt": false }
+    { "name": "Kick-off Session", "status": "erledigt" },
+    { "name": "Raumplanung", "status": "inArbeit" },
+    { "name": "Vision / Moodboard", "status": "naechstes" },
+    { "name": "3D Renderings", "status": "offen" }
   ]
 }
 ```
+
+Die Reihenfolge in der Datei ist die Reihenfolge im Balken (sortiert nach „Nr“ im Fahrplan). Status aus dem Notion-Fahrplan:
+
+| Fahrplan | Datei | Im Balken |
+|---|---|---|
+| Erledigt | `erledigt` | rosa gefüllt |
+| In Arbeit | `inArbeit` | rosa umrandet, steht oben als „Gerade in Arbeit“ |
+| Als Nächstes | `naechstes` | grau, steht unten als „Danach“ |
+| Geplant | `offen` | grau |
+
+Optional `"pause": true` bei einer Pause wie der Winterpause. Ist sie in Arbeit, steht sie oben immer an erster Stelle.
 
 Optional pro Schritt `"phase": "Phase 1: Konzept"`. Dann zeigt der Balken die Phasen getrennt an (z. B. bei Premium L).
 
