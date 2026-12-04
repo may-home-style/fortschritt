@@ -1,0 +1,18 @@
+{
+  "stand": "2026-11-27",
+  "schritte": [
+    { "name": "Vertrag und Anzahlung", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Willkommen und Onboarding", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Deine Unterlagen", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Kick-off Session", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Moodboard", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Farb- und Materialkonzept", "erledigt": true, "phase": "Phase 1: Konzept" },
+    { "name": "Deine Freigabe", "erledigt": false, "phase": "Phase 1: Konzept" },
+    { "name": "Raumplanung und Möbelstellplan", "erledigt": false, "phase": "Phase 2: Umsetzung" },
+    { "name": "Renderings", "erledigt": false, "phase": "Phase 2: Umsetzung" },
+    { "name": "Einkaufsliste", "erledigt": false, "phase": "Phase 2: Umsetzung" },
+    { "name": "Termin vor Ort", "erledigt": false, "phase": "Phase 2: Umsetzung" },
+    { "name": "Styling Session", "erledigt": false, "phase": "Phase 2: Umsetzung" },
+    { "name": "Abschluss", "erledigt": false, "phase": "Phase 2: Umsetzung" }
+  ]
+}

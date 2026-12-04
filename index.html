@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Projektfortschritt · may home style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* CI-Farben: hier zentral anpassen */
+  :root {
+    --mhs-rosa: #F07D92;
+    --mhs-rosa-hell: #FBDDE3;
+    --text: #000000;
+    --text-leise: #6B6667;
+    --offen: #ECE9E9;
+    --schrift: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body {
+    font-family: var(--schrift);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Weiße Karte mit runden Ecken, unabhängig vom Hell-/Dunkelmodus */
+  #widget {
+    min-height: 100vh;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
+  .schrittzahl { font-size: 15px; color: var(--text-leise); margin: 0 0 2px; }
+  .aktuell { font-size: 24px; font-weight: 600; line-height: 1.25; margin: 0; }
+  .zaehler { font-size: 15px; color: var(--text-leise); margin: 0; white-space: nowrap; }
+
+  .balken { display: flex; gap: 14px; }
+  .phase { flex: var(--anteil) 1 0; min-width: 0; }
+  .segmente { display: flex; gap: 4px; }
+  .segment {
+    flex: 1 1 0; height: 16px; border: 0; padding: 0; margin: 0;
+    background: var(--offen); border-radius: 3px; cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .segmente .segment:first-child { border-radius: 8px 3px 3px 8px; }
+  .segmente .segment:last-child { border-radius: 3px 8px 8px 3px; }
+  .segment.erledigt { background: var(--mhs-rosa); }
+  .segment.jetzt { background: var(--mhs-rosa-hell); box-shadow: inset 0 0 0 2px var(--mhs-rosa); }
+  .segment:hover, .segment:focus-visible { transform: scaleY(1.35); }
+  .segment:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .phasenname { font-size: 13px; color: var(--text-leise); margin: 6px 0 0; }
+
+  .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 14px; font-size: 15px; }
+  .info { margin: 0; min-height: 1.4em; }
+  .info strong { font-weight: 600; }
+  .stand { margin: 0; color: var(--text-leise); white-space: nowrap; }
+  .hinweis { font-size: 13px; color: var(--text-leise); margin: 10px 0 0; }
+
+  /* Einmaliges Füllen beim Laden */
+  .laedt .segment.erledigt, .laedt .segment.jetzt { background: var(--offen); box-shadow: none; }
+  .segment.erledigt, .segment.jetzt { transition: background .35s ease, box-shadow .35s ease, transform .15s ease; transition-delay: var(--verzoegerung, 0s), var(--verzoegerung, 0s), 0s; }
+  @media (prefers-reduced-motion: reduce) {
+    .segment { transition: none !important; }
+  }
+  @media (max-width: 420px) {
+    .aktuell { font-size: 20px; }
+    .balken { gap: 8px; }
+    .segmente { gap: 3px; }
+  }
+</style>
+</head>
+<body>
+<main id="widget" aria-live="polite">
+  <p class="schrittzahl">Projektstand wird geladen</p>
+</main>
+
+<script>
+(function () {
+  // Beispieldaten für die Vorschau ohne Kennung
+  var BEISPIEL = {
+    stand: "2026-11-27",
+    schritte: [
+      { name: "Vertrag und Anzahlung", erledigt: true },
+      { name: "Willkommen und Onboarding", erledigt: true },
+      { name: "Deine Unterlagen", erledigt: true },
+      { name: "Kick-off Session", erledigt: true },
+      { name: "Moodboard", erledigt: true },
+      { name: "Raumplanung und Möbelstellplan", erledigt: false },
+      { name: "Farb- und Materialkonzept", erledigt: false },
+      { name: "Renderings", erledigt: false },
+      { name: "Deine Freigabe", erledigt: false },
+      { name: "Einkaufsliste", erledigt: false },
+      { name: "Styling Session", erledigt: false },
+      { name: "Abschluss", erledigt: false }
+    ]
+  };
+
+  var ziel = document.getElementById("widget");
+  var kennung = new URLSearchParams(location.search).get("k");
+
+  if (!kennung) {
+    zeichne(BEISPIEL, true);
+    return;
+  }
+  if (!/^[a-z0-9-]{4,40}$/.test(kennung)) {
+    fehler();
+    return;
+  }
+
+  fetch("daten/" + kennung + ".json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { zeichne(d, false); })
+    .catch(fehler);
+
+  function fehler() {
+    ziel.innerHTML = '<p class="aktuell">Dein Projektstand ist gerade nicht erreichbar.</p>' +
+      '<p class="hinweis">Lade die Seite in ein paar Minuten neu. Wenn er dann immer noch fehlt, schreib uns an hello@.</p>';
+  }
+
+  function el(tag, klasse, text) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function datum(iso) {
+    var t = (iso || "").split("-");
+    return t.length === 3 ? Number(t[2]) + "." + Number(t[1]) + "." + t[0] : "";
+  }
+
+  function zeichne(d, istBeispiel) {
+    var schritte = (d.schritte || []).filter(function (s) { return s && s.name; });
+    var gesamt = schritte.length;
+    if (!gesamt) { fehler(); return; }
+
+    var erledigt = schritte.filter(function (s) { return s.erledigt; }).length;
+    var jetztIndex = -1;
+    for (var i = 0; i < gesamt; i++) { if (!schritte[i].erledigt) { jetztIndex = i; break; } }
+    var fertig = jetztIndex === -1;
+    var danach = !fertig ? schritte.slice(jetztIndex + 1).filter(function (s) { return !s.erledigt; })[0] : null;
+
+    ziel.innerHTML = "";
+
+    // Kopf
+    var kopf = el("div", "kopf");
+    var links = el("div");
+    links.appendChild(el("p", "schrittzahl", fertig ? "Alle Schritte erledigt" : "Gerade dran, Schritt " + (jetztIndex + 1) + " von " + gesamt));
+    links.appendChild(el("h1", "aktuell", fertig ? "Geschafft, dein Projekt ist abgeschlossen" : schritte[jetztIndex].name));
+    kopf.appendChild(links);
+    kopf.appendChild(el("p", "zaehler", erledigt + " von " + gesamt + " erledigt"));
+    ziel.appendChild(kopf);
+
+    // Phasen bilden (optional über das Feld "phase")
+    var phasen = [];
+    schritte.forEach(function (s, idx) {
+      var name = s.phase || "";
+      var letzte = phasen[phasen.length - 1];
+      if (!letzte || letzte.name !== name) { letzte = { name: name, schritte: [] }; phasen.push(letzte); }
+      letzte.schritte.push({ s: s, idx: idx });
+    });
+    var mitPhasen = phasen.some(function (p) { return p.name; });
+
+    var balken = el("div", "balken laedt");
+    balken.setAttribute("role", "progressbar");
+    balken.setAttribute("aria-valuemin", "0");
+    balken.setAttribute("aria-valuemax", String(gesamt));
+    balken.setAttribute("aria-valuenow", String(erledigt));
+    balken.setAttribute("aria-valuetext", erledigt + " von " + gesamt + " Schritten erledigt");
+
+    var info = el("p", "info");
+    var standardInfo = function () {
+      info.innerHTML = "";
+      if (danach) { info.appendChild(document.createTextNode("Danach: ")); info.appendChild(el("strong", null, danach.name)); }
+      else if (!fertig) { info.textContent = "Das ist der letzte Schritt."; }
+      else { info.textContent = "Danke für die schöne Zusammenarbeit."; }
+    };
+
+    var zaehlerAnim = 0;
+    phasen.forEach(function (p) {
+      var phase = el("div", "phase");
+      phase.style.setProperty("--anteil", p.schritte.length);
+      var reihe = el("div", "segmente");
+      p.schritte.forEach(function (eintrag) {
+        var s = eintrag.s, idx = eintrag.idx;
+        var status = s.erledigt ? "erledigt" : (idx === jetztIndex ? "gerade dran" : "noch offen");
+        var seg = el("button", "segment" + (s.erledigt ? " erledigt" : idx === jetztIndex ? " jetzt" : ""));
+        seg.type = "button";
+        seg.setAttribute("aria-label", "Schritt " + (idx + 1) + ": " + s.name + ", " + status);
+        if (s.erledigt || idx === jetztIndex) { seg.style.setProperty("--verzoegerung", (zaehlerAnim++ * 0.07) + "s"); }
+        var zeige = function () {
+          info.innerHTML = "";
+          info.appendChild(document.createTextNode("Schritt " + (idx + 1) + ": "));
+          info.appendChild(el("strong", null, s.name));
+          info.appendChild(document.createTextNode(", " + status));
+        };
+        seg.addEventListener("mouseenter", zeige);
+        seg.addEventListener("focus", zeige);
+        seg.addEventListener("click", zeige);
+        seg.addEventListener("mouseleave", standardInfo);
+        seg.addEventListener("blur", standardInfo);
+        reihe.appendChild(seg);
+      });
+      phase.appendChild(reihe);
+      if (mitPhasen) phase.appendChild(el("p", "phasenname", p.name));
+      balken.appendChild(phase);
+    });
+    ziel.appendChild(balken);
+
+    var fuss = el("div", "fuss");
+    standardInfo();
+    fuss.appendChild(info);
+    if (d.stand) fuss.appendChild(el("p", "stand", "Stand " + datum(d.stand)));
+    ziel.appendChild(fuss);
+
+    if (istBeispiel) ziel.appendChild(el("p", "hinweis", "Beispielansicht. Mit ?k=<Kennung> in der Adresse zeigt das Widget den Stand einer Kundin."));
+
+    requestAnimationFrame(function () { requestAnimationFrame(function () { balken.classList.remove("laedt"); }); });
+  }
+})();
+</script>
+</body>
+</html>
