@@ -18,28 +18,29 @@
       "status": "erledigt"
     },
     {
-      "name": "Material- & Farbkonzept",
-      "status": "inArbeit"
+      "name": "Möbelstellplan",
+      "status": "erledigt"
+    },
+    {
+      "name": "Winterpause",
+      "status": "inArbeit",
+      "pause": true
     },
     {
       "name": "Möbelcollagen",
       "status": "inArbeit"
     },
     {
-      "name": "3D Renderings",
-      "status": "offen"
-    },
-    {
-      "name": "Möbelstellplan",
-      "status": "erledigt"
-    },
-    {
-      "name": "Winterpause",
+      "name": "Material- & Farbkonzept",
       "status": "inArbeit"
     },
     {
       "name": "Einkaufsliste",
       "status": "inArbeit"
+    },
+    {
+      "name": "3D Renderings",
+      "status": "offen"
     },
     {
       "name": "Umsetzung",

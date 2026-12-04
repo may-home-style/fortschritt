@@ -10,12 +10,12 @@
       "status": "erledigt"
     },
     {
-      "name": "Vision / Moodboard",
-      "status": "naechstes"
-    },
-    {
       "name": "Grundriss / Nutzungskonzept",
       "status": "inArbeit"
+    },
+    {
+      "name": "Vision / Moodboard",
+      "status": "naechstes"
     },
     {
       "name": "3D Renderings",

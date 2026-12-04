@@ -15,10 +15,18 @@
     },
     {
       "name": "Raumplanung",
-      "status": "inArbeit"
+      "status": "erledigt"
     },
     {
       "name": "Material- & Farbkonzept",
+      "status": "inArbeit"
+    },
+    {
+      "name": "Möbelstellplan",
+      "status": "inArbeit"
+    },
+    {
+      "name": "Einkaufsliste",
       "status": "inArbeit"
     },
     {
@@ -28,14 +36,6 @@
     {
       "name": "PDF-Präsentation",
       "status": "offen"
-    },
-    {
-      "name": "Möbelstellplan",
-      "status": "erledigt"
-    },
-    {
-      "name": "Einkaufsliste",
-      "status": "inArbeit"
     },
     {
       "name": "Umsetzung",
