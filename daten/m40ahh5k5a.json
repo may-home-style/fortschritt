@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-04",
+  "stand": "2026-12-11",
   "schritte": [
     {
       "name": "Onboarding",
@@ -10,11 +10,11 @@
       "status": "erledigt"
     },
     {
-      "name": "Grundriss / Nutzungskonzept",
-      "status": "inArbeit"
+      "name": "Vision / Moodboard",
+      "status": "naechstes"
     },
     {
-      "name": "Vision / Moodboard",
+      "name": "Grundriss / Nutzungskonzept",
       "status": "inArbeit"
     },
     {

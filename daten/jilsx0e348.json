@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-04",
+  "stand": "2026-12-11",
   "schritte": [
     {
       "name": "Onboarding",
@@ -31,7 +31,7 @@
     },
     {
       "name": "3D Renderings",
-      "status": "offen"
+      "status": "inArbeit"
     },
     {
       "name": "PDF-Präsentation",

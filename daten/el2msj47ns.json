@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-04",
+  "stand": "2026-12-11",
   "schritte": [
     {
       "name": "Onboarding",
@@ -22,13 +22,13 @@
       "status": "erledigt"
     },
     {
+      "name": "Möbelcollagen",
+      "status": "erledigt"
+    },
+    {
       "name": "Winterpause",
       "status": "inArbeit",
       "pause": true
-    },
-    {
-      "name": "Möbelcollagen",
-      "status": "inArbeit"
     },
     {
       "name": "Material- & Farbkonzept",
