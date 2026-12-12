@@ -34,9 +34,9 @@ Die Reihenfolge in der Datei ist die Reihenfolge im Balken (sortiert nach „Nr�
 
 | Fahrplan | Datei | Im Balken |
 |---|---|---|
-| Erledigt | `erledigt` | rosa gefüllt |
-| In Arbeit | `inArbeit` | rosa umrandet, steht oben als „Gerade in Arbeit“ |
-| Als Nächstes | `naechstes` | grau, steht unten als „Danach“ |
+| Erledigt | `erledigt` | grün gefüllt |
+| In Arbeit | `inArbeit` | grün umrandet, hellgrün gefüllt, steht oben als „Gerade in Arbeit“ |
+| Als Nächstes | `naechstes` | weiß mit grünem Rand, steht unten als „Danach“ |
 | Geplant | `offen` | grau |
 
 Optional `"pause": true` bei einer Pause wie der Winterpause. Ist sie in Arbeit, steht sie oben immer an erster Stelle.
